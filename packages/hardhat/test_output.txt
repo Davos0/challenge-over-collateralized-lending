@@ -1,0 +1,99 @@
+
+
+  💳🌽 Over-collateralized Lending Challenge 🤓
+    Deployment
+      √ Should deploy with correct initial state
+    Collateral Operations
+      √ Should allow adding collateral
+      √ Should require value of added collateral to be more than zero
+      √ Should emit CollateralAdded event
+      √ Should allow withdrawing collateral when no debt
+      √ Should prevent withdrawing more than deposited
+      √ Should prevent withdrawing zero
+      √ Should prevent withdrawing collateral if it makes the position liquidatable (47ms)
+    Borrowing Operations
+      √ Should allow borrowing when sufficiently collateralized
+      √ Should prevent borrowing when insufficiently collateralized
+      √ Should prevent borrowing when amount is zero
+      √ Should emit AssetBorrowed event
+    Repayment Operations
+      √ Should allow repaying borrowed amount
+      √ Should allow repaying less than full borrowed amount
+      √ Should prevent repaying more than borrowed
+      √ Should prevent repaying when amount is zero
+      √ Should emit AssetRepaid event
+    Liquidation
+      √ Should allow liquidation when position is unsafe
+      1) Should prevent liquidation of safe positions
+      2) Should have enough CORN to liquidate
+      √ Should emit appropriate events on liquidation
+
+
+  19 passing (3s)
+  2 failing
+
+  1) 💳🌽 Over-collateralized Lending Challenge 🤓
+       Liquidation
+         Should prevent liquidation of safe positions:
+     AssertionError: Expected transaction to be reverted with custom error 'Lending__NotLiquidatable', but it reverted with custom error 'Lending__PositionSafe'
+      at async Context.<anonymous> (test\Lending.ts:215:7)
+
+  2) 💳🌽 Over-collateralized Lending Challenge 🤓
+       Liquidation
+         Should have enough CORN to liquidate:
+     AssertionError: Expected transaction to be reverted with custom error 'Lending__InsufficientLiquidatorCorn', but it reverted with a different custom error
+      at async Context.<anonymous> (test\Lending.ts:227:7)
+
+
+
+················································································································
+|  [32m[1mSolidity and Network Configuration[22m[39m                                                                          │
+···························|·················|···············|·················|································
+|  [36mSolidity: 0.8.20[39m        ·  [36mOptim: true[39m    ·  [36mRuns: 200[39m    ·  [36mviaIR: false[39m   ·     [36mBlock: 30,000,000 gas[39m     │
+···························|·················|···············|·················|································
+|  [32m[1mMethods[22m[39m                                                                                                     │
+···························|·················|···············|·················|················|···············
+|  [32m[1mContracts / Methods[22m[39m     ·  [1mMin[22m            ·  [1mMax[22m          ·  [1mAvg[22m            ·  [1m# calls[22m       ·  [1musd (avg)[22m   │
+···························|·················|···············|·················|················|···············
+|  [1mCorn[22m                    ·                                                                                   │
+···························|·················|···············|·················|················|···············
+|      approve             ·         [36m46,383[39m  ·       [31m46,395[39m  ·         46,386  ·            29  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|      mintTo              ·         [36m53,737[39m  ·       [31m70,837[39m  ·         61,571  ·            46  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|      transfer            ·              [90m-[39m  ·            [90m-[39m  ·         34,510  ·             1  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|  [1mCornDEX[22m                 ·                                                                                   │
+···························|·················|···············|·················|················|···············
+|      init                ·              [90m-[39m  ·            [90m-[39m  ·         97,118  ·            21  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|      swap                ·              [90m-[39m  ·            [90m-[39m  ·         62,773  ·             3  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|  [1mLending[22m                 ·                                                                                   │
+···························|·················|···············|·················|················|···············
+|      addCollateral       ·              [90m-[39m  ·            [90m-[39m  ·         58,375  ·            20  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|      borrowCorn          ·              [90m-[39m  ·            [90m-[39m  ·         96,395  ·            13  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|      liquidate           ·              [90m-[39m  ·            [90m-[39m  ·         66,988  ·             3  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|      repayCorn           ·         [36m50,390[39m  ·       [31m58,175[39m  ·         52,336  ·             4  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|      withdrawCollateral  ·              [90m-[39m  ·            [90m-[39m  ·         48,826  ·             1  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|  [32m[1mDeployments[22m[39m                               ·                                 ·  [1m% of limit[22m    ·              │
+···························|·················|···············|·················|················|···············
+|  [1mCorn[22m                    ·              [90m-[39m  ·            [90m-[39m  ·        633,555  ·         2.1 %  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|  [1mCornDEX[22m                 ·              [90m-[39m  ·            [90m-[39m  ·      1,082,529  ·         3.6 %  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|  [1mLending[22m                 ·              [90m-[39m  ·            [90m-[39m  ·        968,571  ·         3.2 %  ·           [32m[90m-[39m[32m[39m  │
+···························|·················|···············|·················|················|···············
+|  [32m[1mKey[22m[39m                                                                                                         │
+················································································································
+|  [35m[1m◯[22m[39m  Execution gas for this method does not include intrinsic gas overhead                                    │
+················································································································
+|  [35m[1m△[22m[39m  Cost was non-zero but below the precision setting for the currency display (see options)                 │
+················································································································
+|  [35mToolchain:[39m  hardhat                                                                                         │
+················································································································

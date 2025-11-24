@@ -74,6 +74,28 @@ const deployContracts: DeployFunction = async function (hre: HardhatRuntimeEnvir
 
     await cornToken.approve(cornDEX.target, hre.ethers.parseEther("1000000000"));
     await cornDEX.init(hre.ethers.parseEther("1000000000"), { value: hre.ethers.parseEther("1000000") });
+  } else {
+    // Logic for testnets (e.g. Sepolia)
+    try {
+      console.log("Minting CORN to deployer on testnet...");
+      const mintTx = await cornToken.mintTo(deployer, hre.ethers.parseEther("1000")); // 1000 CORN
+      await mintTx.wait();
+      console.log("Minted!");
+
+      console.log("Approving DEX...");
+      const approveTx = await cornToken.approve(cornDEX.target, hre.ethers.parseEther("1000"));
+      await approveTx.wait();
+      console.log("Approved!");
+
+      console.log("Initializing DEX with liquidity...");
+      // Init with 0.01 ETH and 10 CORN => Price 1000 CORN/ETH
+      // Ensure deployer has at least 0.01 ETH
+      const initTx = await cornDEX.init(hre.ethers.parseEther("10"), { value: hre.ethers.parseEther("0.01") });
+      await initTx.wait();
+      console.log("DEX Initialized!");
+    } catch (e) {
+      console.log("Error initializing DEX on testnet (might be already initialized or lack of funds):", e);
+    }
   }
 };
 
